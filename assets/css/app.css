@@ -119,3 +119,41 @@ img[data-logo="dark"] { display: none !important; }
   .hero__actions { flex-wrap: nowrap; }
   .hero__actions .co-btn { padding: 0 var(--space-4); }
 }
+
+/* ---------------------------------------------------------------------
+   Side menu (computer and tablet): it widens over the page when the mouse
+   is on it or a menu link has keyboard focus, and the names slide in next
+   to the icons. The page itself does not move. Phones keep the bottom bar.
+   --------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .app-rail {
+    z-index: 60; align-items: stretch; overflow: hidden;
+    transition: width .26s cubic-bezier(.2, .8, .2, 1), box-shadow .26s ease;
+  }
+  .app-rail a {
+    display: flex; align-items: center; gap: 14px; width: 100%; padding-inline: 12px;
+    overflow: hidden; white-space: nowrap;
+  }
+  .app-rail a.app-logo { padding-inline: 0; gap: 10px; }
+  /* the name sits next to the icon instead of a tooltip, hidden until the menu opens */
+  .app-rail a .app-rail__label {
+    position: static; transform: none; background: none; color: inherit; padding: 0; border-radius: 0;
+    font-size: 14px; font-weight: 600; opacity: 0; translate: -6px 0;
+    transition: opacity .16s ease, translate .2s ease;
+  }
+  [dir="rtl"] .app-rail a .app-rail__label { translate: 6px 0; }
+  .app-rail a:hover .app-rail__label, .app-rail a:focus-visible .app-rail__label { opacity: 0; }
+
+  /* open: mouse over the menu, or keyboard focus inside it */
+  .app-rail:hover, .app-rail:focus-within {
+    width: 224px;
+    box-shadow: var(--shadow-card), 0 18px 40px -12px rgba(15, 23, 42, .28);
+    transition-delay: .06s;   /* passing the mouse across quickly does not open it */
+  }
+  .app-rail:hover a .app-rail__label, .app-rail:focus-within a .app-rail__label {
+    opacity: 1; translate: 0 0; transition-delay: .1s;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .app-rail, .app-rail a .app-rail__label { transition: none; }
+}
