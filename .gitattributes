@@ -1,0 +1,2 @@
+# GitHub language statistics: the bundled TCPDF library is third-party code, not ours
+api/lib/tcpdf/** linguist-vendored
