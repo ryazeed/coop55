@@ -8,7 +8,30 @@ A complete web system for managing cooperative training (COOP): students apply t
 |---|---|
 | Front end | HTML pages (one file per screen) + CSS (Bootstrap grid + the E-COOP design) + small JavaScript files |
 | Back end | PHP 8 (PDO, sessions, `password_hash`) — JSON API in `api/` |
-| Database | MySQL / MariaDB — 22 tables, 34 foreign keys, CHECK rules, 12 triggers, 2 stored procedures, 4 views |
+| Database | MySQL / MariaDB — 22 tables, 34 foreign keys, CHECK rules, 13 triggers, 2 stored procedures, 4 views |
+
+---
+
+## Quick start (Windows, about one minute)
+
+You only need **XAMPP** installed (https://www.apachefriends.org). Nothing has to be copied into `htdocs`.
+
+1. Download the project: **Code → Download ZIP** on this page, and extract it anywhere (for example the Desktop).
+2. Double-click **`START-E-COOP.bat`** in the extracted folder.
+   It starts MySQL from XAMPP, creates the database with demo data the first time, and opens **http://localhost:8000** in the browser.
+3. Sign in with any demo account below. Every password is **`Coop@2026`**, and the log-in page also has one-click buttons for each role.
+
+| Role | E-mail |
+|---|---|
+| Student in training | `ahmed.almousa@jic.edu.sa` |
+| Student without training | `yazeed.alqahtani@jic.edu.sa` |
+| Company | `coop@easternlogistics.sa` |
+| Academic supervisor | `abdullah.alrumi@jic.edu.sa` |
+| COOP office (admin) | `coop.office@jic.edu.sa` |
+
+Keep the black window open while you use the site; close it to stop. To reset the demo data, open **http://localhost:8000/install.php**.
+
+**Prefer Apache?** Put the folder in `C:\xampp\htdocs\coop55`, start **Apache** and **MySQL** in the XAMPP Control Panel and open **http://localhost/coop55/**. The first visit opens the installer automatically: press **Install** and then **Open E-COOP**.
 
 ---
 
@@ -18,11 +41,15 @@ A complete web system for managing cooperative training (COOP): students apply t
 - **XAMPP** (فيه Apache و PHP 8 و MySQL/MariaDB و phpMyAdmin) من https://www.apachefriends.org
 - **Visual Studio Code**
 
-### الطريقة الأولى: XAMPP (الأسهل)
+### الأسهل: دبل كلك على START-E-COOP.bat
+حمّل المشروع (Code ← Download ZIP) وفكّه في أي مكان، واضغط مرتين على **`START-E-COOP.bat`**.
+يشغّل MySQL من XAMPP، وينشئ قاعدة البيانات أول مرة، ويفتح الموقع على **http://localhost:8000**. خل النافذة السوداء مفتوحة وانت تستخدم الموقع.
+
+### الطريقة الأولى: XAMPP
 1. افتح **XAMPP Control Panel**، واضغط **Start** عند **Apache** و **MySQL**.
 2. انسخ فولدر المشروع إلى `C:\xampp\htdocs\` وسمّه `coop55`.
    - أو من الـ Terminal: `cd C:\xampp\htdocs` ثم `git clone https://github.com/ryazeed/coop55.git`
-3. افتح في المتصفح: **http://localhost/coop55/install.php** واضغط **Install / reset the database**.
+3. افتح في المتصفح: **http://localhost/coop55/**. أول مرة يفتح لك صفحة التثبيت تلقائياً، اضغط **Install / reset the database**.
 4. اضغط **Open E-COOP**، أو افتح **http://localhost/coop55/**
 
 ### الطريقة الثانية: من داخل VS Code

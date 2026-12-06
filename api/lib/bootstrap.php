@@ -76,7 +76,9 @@ function db(): PDO {
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
         } catch (PDOException $e) {
-            json_out(['ok' => false, 'code' => 'no_database',
+            // 1049 = MySQL is running but the "ecoop" database does not exist yet: the page opens install.php
+            $missing = (int)($e->errorInfo[1] ?? 0) === 1049 || str_contains($e->getMessage(), '[1049]');
+            json_out(['ok' => false, 'code' => 'no_database', 'install' => $missing,
                 'error' => 'Cannot connect to the database "' . $c['db_name'] . '". Start MySQL in XAMPP and open install.php to create it. (' . $e->getMessage() . ')'], 503);
         }
         $pdo->exec("SET time_zone = '+03:00'");

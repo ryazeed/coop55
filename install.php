@@ -24,6 +24,27 @@ function run_sql_file(PDO $pdo, string $file, int &$count): void {
     if (trim($buf) !== '') { $pdo->exec($buf); $count++; }
 }
 
+/* Command line: php install.php [--if-missing]
+   Waits up to 30 seconds for MySQL to start, then creates the database.
+   --if-missing keeps an existing database (used by START-E-COOP.bat so a second start does not reset the data). */
+if (PHP_SAPI === 'cli') {
+    $pdo = null;
+    for ($i = 0; $i < 30 && !$pdo; $i++) {
+        try {
+            $pdo = new PDO("mysql:host={$cfg['db_host']};port={$cfg['db_port']};charset=utf8mb4", $cfg['db_user'], $cfg['db_pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        } catch (Throwable $e) { if ($i === 0) echo "Waiting for MySQL...\n"; sleep(1); }
+    }
+    if (!$pdo) { fwrite(STDERR, "Cannot connect to MySQL. Start MySQL in the XAMPP Control Panel and try again.\n"); exit(1); }
+    $exists = (bool)$pdo->query('SHOW DATABASES LIKE ' . $pdo->quote($cfg['db_name']))->fetchColumn();
+    if ($exists && in_array('--if-missing', $argv, true)) { echo "The database \"{$cfg['db_name']}\" is ready.\n"; exit(0); }
+    try {
+        run_sql_file($pdo, __DIR__ . '/database/ecoop.sql', $steps);
+        try { $pdo->exec('SET GLOBAL event_scheduler = ON'); } catch (Throwable $e) { /* optional */ }
+        echo "Done: the database \"{$cfg['db_name']}\" was created with the demo data ($steps SQL statements).\n";
+        exit(0);
+    } catch (Throwable $e) { fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n"); exit(1); }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $pdo = new PDO("mysql:host={$cfg['db_host']};port={$cfg['db_port']};charset=utf8mb4", $cfg['db_user'], $cfg['db_pass'],

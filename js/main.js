@@ -63,6 +63,7 @@ function api(path, body) {
 function startPage(role, render) {
   if (location.protocol === 'file:') { showStartError('Open E-COOP through the web server, e.g. http://localhost/coop55/'); return; }
   api('state.php').then(function (res) {
+    if (!res.ok && res.install) { location.href = ROOT + 'install.php'; return; }          // first run: create the database
     if (!res.ok) { showStartError(res.error); return; }
     TODAY = res.today;
     S = res.state;
